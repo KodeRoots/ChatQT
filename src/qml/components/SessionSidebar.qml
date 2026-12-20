@@ -52,7 +52,7 @@ ColumnLayout {
 
         Kirigami.PlaceholderMessage {
             anchors.centerIn: parent
-            width: parent.width - (Kirigami.Units.largeSpacing * 4)
+            width: Math.max(0, parent.width - (Kirigami.Units.largeSpacing * 4))
             visible: sessionListView.count === 0
 
             icon {

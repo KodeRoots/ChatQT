@@ -17,8 +17,21 @@ Kirigami.ApplicationWindow {
     width: Kirigami.Units.gridUnit * 48
     height: Kirigami.Units.gridUnit * 40
 
-    minimumWidth: Kirigami.Units.gridUnit * 48
-    minimumHeight: Kirigami.Units.gridUnit * 40
+    minimumWidth: Kirigami.Units.gridUnit * 24
+    minimumHeight: Kirigami.Units.gridUnit * 20
+
+    function applyInitialSize() {
+        const targetWidth = Kirigami.Units.gridUnit * 48
+        const targetHeight = Kirigami.Units.gridUnit * 40
+        const availableWidth = Screen.desktopAvailableWidth > 0 ? Screen.desktopAvailableWidth : targetWidth
+        const availableHeight = Screen.desktopAvailableHeight > 0 ? Screen.desktopAvailableHeight : targetHeight
+        root.width = Math.max(root.minimumWidth,
+                              Math.min(targetWidth, availableWidth))
+        root.height = Math.max(root.minimumHeight,
+                               Math.min(targetHeight, availableHeight))
+    }
+
+    Component.onCompleted: applyInitialSize()
 
     globalDrawer: Kirigami.GlobalDrawer {
         title: i18n("ChatQT")
