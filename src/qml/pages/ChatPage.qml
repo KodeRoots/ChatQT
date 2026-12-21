@@ -1022,14 +1022,20 @@ Kirigami.Page {
     }
 
     function openSettings() {
-        applicationWindow().pageStack.pushDialogLayer(settingsPageComponent, {}, {
+        const win = applicationWindow()
+        const availWidth = Screen.desktopAvailableWidth > 0 ? Screen.desktopAvailableWidth : 600
+        const availHeight = Screen.desktopAvailableHeight > 0 ? Screen.desktopAvailableHeight : 550
+        const margin = Kirigami.Units.gridUnit * 2
+        const dialogWidth = Math.max(Kirigami.Units.gridUnit * 16,
+                                     Math.min(600, availWidth - margin))
+        const dialogHeight = Math.max(Kirigami.Units.gridUnit * 14,
+                                      Math.min(550, availHeight - margin))
+        return win.pageStack.pushDialogLayer(settingsPageComponent, {}, {
             title: i18n("Settings"),
-            width: 600,
-            height: 550,
-            minimumWidth: 600,
-            minimumHeight: 550,
-            maximumWidth: 600,
-            maximumHeight: 550
+            width: dialogWidth,
+            height: dialogHeight,
+            minimumWidth: Kirigami.Units.gridUnit * 16,
+            minimumHeight: Kirigami.Units.gridUnit * 14
         });
     }
 
@@ -1108,8 +1114,9 @@ Kirigami.Page {
 
         SessionSidebar {
             id: sessionSidebar
-            Layout.preferredWidth: Kirigami.Units.gridUnit * 16
-            Layout.minimumWidth: Kirigami.Units.gridUnit * 16
+            // Give the chat column more room on narrow windows.
+            Layout.preferredWidth: Kirigami.Units.gridUnit * (root.width < Kirigami.Units.gridUnit * 40 ? 10 : 16)
+            Layout.minimumWidth: Kirigami.Units.gridUnit * 10
             Layout.maximumWidth: Kirigami.Units.gridUnit * 16
             Layout.fillHeight: true
             sessionModel: sessionModel
@@ -1208,7 +1215,7 @@ Kirigami.Page {
 
             Kirigami.PlaceholderMessage {
                 anchors.centerIn: parent
-                width: parent.width - (Kirigami.Units.largeSpacing * 4)
+                width: Math.max(0, parent.width - (Kirigami.Units.largeSpacing * 4))
                 visible: listView.count === 0
                 text: root.isProviderConfigured() ? i18n("I am waiting for your questions...") : root.getProviderNotConfiguredMessage()
             }
